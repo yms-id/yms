@@ -31,18 +31,23 @@
     /* =============================
        WHATSAPP FORM
     ============================= */
-    function sendWA(e) {
+    window.sendWA = function (e) {
         e.preventDefault();
 
-        const nama = document.getElementById('nama').value.trim();
-        const pesan = document.getElementById('pesan').value.trim();
+        const nama = document.getElementById('nama')?.value.trim();
+        const pesan = document.getElementById('pesan')?.value.trim();
+
+        if (!nama) {
+            alert('Nama wajib diisi');
+            return;
+        }
 
         const text = encodeURIComponent(
-            `Halo YMS,\nSaya ${nama}\n${pesan}`
+            `Halo YMS,\nSaya ${nama}\n${pesan || ''}`
         );
 
         window.open(`https://wa.me/6285694559227?text=${text}`, '_blank');
-    }
+    };
 
 
     /* =============================
